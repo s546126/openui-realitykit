@@ -1,0 +1,63 @@
+name: OpenUIVisionDemo
+options:
+  bundleIdPrefix: org.openui.realitykit
+  deploymentTarget:
+    visionOS: "2.0"
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+
+packages:
+  openui-realitykit:
+    path: ../..
+
+targets:
+  OpenUIVisionDemo:
+    type: application
+    platform: visionOS
+    deploymentTarget: "2.0"
+    sources:
+      - path: Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: OpenUI RealityKit Demo
+        CFBundleShortVersionString: "1.0.0"
+        UIApplicationSceneManifest:
+          UIApplicationPreferredDefaultSceneSessionRole: UIWindowSceneSessionRoleVolumetricApplication
+          UIApplicationSupportsMultipleScenes: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.openui.realitykit.demo
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "7"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: openui-realitykit
+        product: OpenUISpatialCore
+      - package: openui-realitykit
+        product: OpenUIRealityKit
+
+  # Lightweight macOS host for previewing the same demo with native macOS RealityKit.
+  # Shares the visionOS demo sources; visionOS-only APIs are behind `#if os(visionOS)`.
+  OpenUIRealityKitMacDemo:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.openui.realitykit.macdemo
+        PRODUCT_NAME: OpenUIRealityKitMacDemo
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: OpenUI RealityKit Mac Demo
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+    dependencies:
+      - package: openui-realitykit
+        product: OpenUISpatialCore
+      - package: openui-realitykit
+        product: OpenUIRealityKit
